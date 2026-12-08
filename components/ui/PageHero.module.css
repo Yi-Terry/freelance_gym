@@ -1,0 +1,6 @@
+.hero {
+  padding-block: var(--space-16) var(--space-8);
+  background: radial-gradient(50% 80% at 90% 0%, rgb(198 244 50 / 0.12), transparent 60%);
+}
+.title { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+.lead { max-width: 560px; color: var(--color-text-muted); font-size: 1.1rem; }

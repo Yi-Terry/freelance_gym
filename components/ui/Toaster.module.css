@@ -1,0 +1,16 @@
+.toast {
+  position: fixed;
+  bottom: var(--space-6);
+  left: 50%;
+  z-index: 60;
+  max-width: calc(100% - 2rem);
+  padding: var(--space-3) var(--space-6);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  transform: translate(-50%, 200%);
+  transition: transform 250ms ease;
+}
+
+.visible { transform: translate(-50%, 0); }
