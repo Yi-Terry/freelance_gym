@@ -12,7 +12,7 @@ export function Merch() {
           eyebrow="Shop"
           title="FORGE merchandise"
           titleId="merch-title"
-          lead="Rep the gym in and out of the gym. Members save up to 10%."
+          lead="Gear for training days and rest days."
         />
 
         <div className="grid grid--4">

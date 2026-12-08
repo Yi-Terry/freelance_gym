@@ -6,7 +6,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export const metadata: Metadata = {
   title: "Member Account",
-  description: "Sign in to your FORGE Fitness account or create a new membership.",
+  description: "Sign in to your FORGE Fitness account or create a new one.",
 };
 
 export default function LoginPage() {
@@ -19,9 +19,9 @@ export default function LoginPage() {
           eyebrow="Account"
           title="Member account"
           titleId="account-title"
-          lead="Sign in to book classes and manage your membership, or create a new account."
+          lead="Sign in to book classes and sessions, or create a new account."
         />
-        {/* Reading ?tab and ?plan needs the request URL, so it sits in a Suspense
+        {/* Reading ?tab needs the request URL, so it sits in a Suspense
             boundary; the default panel is prerendered as the fallback. */}
         <Suspense fallback={<AuthPanel />}>
           <AuthPanelFromUrl />

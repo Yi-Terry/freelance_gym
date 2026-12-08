@@ -6,8 +6,8 @@ export function CtaBand() {
     <section className={styles.section} aria-labelledby="cta-title">
       <div className="container">
         <div className={styles.cta}>
-          <h2 id="cta-title">Your first class is on us</h2>
-          <p>Book a free intro session and meet your coach.</p>
+          <h2 id="cta-title">Your first session is on me</h2>
+          <p>Book a free intro session and let’s build your plan.</p>
           <Link href="/schedule" className={`btn ${styles.button}`}>Book a class</Link>
         </div>
       </div>

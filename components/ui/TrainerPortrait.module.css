@@ -1,0 +1,19 @@
+/* Circular portrait with an accent ring. The source photo is 294px,
+   so cap the size to keep it sharp; swap in a larger photo to go bigger. */
+.portrait {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, var(--color-accent), transparent 40%, var(--color-accent) 70%, transparent);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-surface);
+}

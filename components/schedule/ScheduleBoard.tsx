@@ -6,7 +6,6 @@ import { Tabs } from "@/components/ui/Tabs";
 import {
   CLASS_TYPES,
   DAYS,
-  LOCATION_NAMES,
   formatTime,
   type ClassType,
   type Day,
@@ -30,14 +29,12 @@ const useToday = () => useSyncExternalStore(noopSubscribe, getToday, (): Day => 
 export function ScheduleBoard({ classes }: { classes: GymClass[] }) {
   const today = useToday();
   const [pickedDay, setPickedDay] = useState<Day | null>(null);
-  const [location, setLocation] = useState("all");
   const [type, setType] = useState<ClassType | "all">("all");
 
   const day = pickedDay ?? today;
 
   const visible = classes
     .filter((c) => c.day === day)
-    .filter((c) => location === "all" || c.location === location)
     .filter((c) => type === "all" || c.type === type)
     .sort((a, b) => a.time.localeCompare(b.time));
 
@@ -54,12 +51,6 @@ export function ScheduleBoard({ classes }: { classes: GymClass[] }) {
         />
 
         <div className={styles.filters}>
-          <label className="visually-hidden" htmlFor="filter-location">Location</label>
-          <select id="filter-location" className={styles.select} value={location} onChange={(e) => setLocation(e.target.value)}>
-            <option value="all">All locations</option>
-            {LOCATION_NAMES.map((name) => <option key={name} value={name}>{name}</option>)}
-          </select>
-
           <label className="visually-hidden" htmlFor="filter-type">Class type</label>
           <select
             id="filter-type"
@@ -75,7 +66,7 @@ export function ScheduleBoard({ classes }: { classes: GymClass[] }) {
 
       <div role="tabpanel" id={PANEL_ID} aria-labelledby={`day-tab-${day}`} tabIndex={0} className={styles.panel}>
         {visible.length === 0 ? (
-          <p className={styles.empty}>No classes match these filters. Try another day or location.</p>
+          <p className={styles.empty}>No classes match these filters. Try another day or class type.</p>
         ) : (
           <ul className={styles.list}>
             {visible.map((c) => (
@@ -87,7 +78,6 @@ export function ScheduleBoard({ classes }: { classes: GymClass[] }) {
                 <div>
                   <div className={styles.name}>{c.name}</div>
                   <div className={styles.meta}>
-                    {c.coach} · {c.location} ·{" "}
                     <span className={cx(c.spotsLeft <= LOW_SPOTS && styles.low)}>
                       {c.spotsLeft} spot{c.spotsLeft === 1 ? "" : "s"} left
                     </span>

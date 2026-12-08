@@ -5,7 +5,7 @@ import { CLASSES } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Class Schedule",
-  description: "Weekly class schedule for all FORGE Fitness locations. Filter by day, location and class type.",
+  description: "Weekly class schedule. Filter by day and class type.",
 };
 
 export default function SchedulePage() {
@@ -17,7 +17,7 @@ export default function SchedulePage() {
       <PageHero
         eyebrow="Schedule"
         title="Class schedule"
-        lead="Pick a day, filter by location or class type, and reserve your spot. Classes open for booking 7 days in advance."
+        lead="Pick a day, filter by class type, and reserve your spot. Classes open for booking 7 days in advance."
       />
       <section className="section" style={{ paddingTop: "var(--space-8)" }} aria-label="Weekly classes">
         <div className="container">

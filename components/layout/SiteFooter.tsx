@@ -5,18 +5,16 @@ import styles from "./SiteFooter.module.css";
 
 const COLUMNS = [
   {
-    title: "Gym",
+    title: "Train",
     links: [
+      { href: "/about", label: "About" },
       { href: "/schedule", label: "Schedule" },
-      { href: "/#plans", label: "Membership" },
-      { href: "/#locations", label: "Locations" },
+      { href: "/#merch", label: "Shop" },
     ],
   },
   {
-    title: "Company",
+    title: "Members",
     links: [
-      { href: "/#about", label: "About" },
-      { href: "/#merch", label: "Shop" },
       { href: "/login", label: "Account" },
     ],
   },

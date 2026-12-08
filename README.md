@@ -1,6 +1,6 @@
 # FORGE Fitness — Website
 
-A gym website built with **Next.js 16** (App Router), **React 19** and **TypeScript**, styled with CSS Modules.
+A personal trainer website built with **Next.js 16** (App Router), **React 19** and **TypeScript**, styled with CSS Modules.
 
 ## Getting started
 
@@ -15,9 +15,10 @@ npm run lint
 
 | Route | Contents |
 | --- | --- |
-| `/` | Hero, **membership plans** (1 / 6 / 12 months), **locations**, **about the owner**, **merchandise** |
-| `/schedule` | Weekly **class schedule** with day tabs plus location and class-type filters |
-| `/login` | **Account** page with Sign in / Create account tabs. The pricing cards link to `/login?tab=signup&plan=6-month` with the plan preselected |
+| `/` | Hero, **meet your trainer**, **merchandise** |
+| `/about` | The trainer's full profile: story, specialties, certifications and weekly classes |
+| `/schedule` | Weekly **class schedule** with day tabs and a class-type filter |
+| `/login` | **Account** page with Sign in / Create account tabs. `/login?tab=signup` opens the sign-up tab |
 
 ## Project structure
 
@@ -25,6 +26,7 @@ npm run lint
 app/
   layout.tsx          Root layout: fonts, metadata, header, footer, toaster
   page.tsx            Home page (assembles the sections in components/home)
+  about/page.tsx
   schedule/page.tsx
   login/page.tsx
   login/actions.ts    Server Actions for sign-in / sign-up (server-side validation)
@@ -32,18 +34,18 @@ app/
   globals.css         Design tokens + shared primitives (.btn, .card, .container…)
 components/
   layout/             SiteHeader, SiteFooter, Logo, nav links
-  home/               Hero, PricingPlans, Locations, AboutOwner, Merch, CtaBand
+  home/               Hero, MeetTrainer, Merch, CtaBand
   schedule/           ScheduleBoard (client component)
   auth/               AuthPanel, Field, AuthPanelFromUrl
   cart/               CartButton, AddToCartButton
-  ui/                 Tabs, SectionHeader, PageHero, Toaster
+  ui/                 Tabs, SectionHeader, PageHero, TrainerPortrait, Toaster
 lib/
-  data.ts             ALL site content + types (plans, locations, owner, products, classes)
+  data.ts             ALL site content + types (trainer, products, classes)
   cart-store.ts       localStorage cart (useSyncExternalStore)
   toast-store.ts      global toast
 ```
 
-**Content lives in [lib/data.ts](lib/data.ts).** Edit prices, addresses, the owner bio, products or classes there and the pages update. Later you can replace that file with a CMS or the booking system's API.
+**Content lives in [lib/data.ts](lib/data.ts).** Edit the trainer profile, products or classes there and the pages update. Later you can replace that file with a CMS or the booking system's API.
 
 ## Conventions
 
@@ -57,10 +59,11 @@ lib/
 ## Before launch (placeholders)
 
 - [ ] **Branding:** the "FORGE" name, logo, `--color-accent`, fonts and `app/icon.svg`
-- [ ] **Images:** replace the gradient placeholders and emoji with real photos through `next/image`
-- [ ] **Content:** owner bio, addresses, phones, hours, prices and social links in `lib/data.ts`
+- [ ] **Images:** replace the trainer portrait and merch emoji with real photos through `next/image`
+- [ ] **Content:** trainer bio, certifications and stats, products and social links in `lib/data.ts`
+- [ ] **Contact info:** where you train, hours and how to reach you (there's no contact section yet)
 - [ ] **Auth:** connect `app/login/actions.ts` to a provider (Auth.js, Clerk, Supabase…) and add a password reset flow
-- [ ] **Payments:** after sign-up, redirect to Stripe Checkout for the chosen plan
+- [ ] **1:1 sessions:** make "Book a session" open a real booking or contact flow
 - [ ] **Merch:** replace the localStorage cart with Shopify or Stripe and build a real cart and checkout
 - [ ] **Schedule:** fetch classes from the booking system (Mindbody, Glofox, a custom API) and make "Book" work
 - [ ] **SEO:** set `metadataBase` and add `sitemap.ts`, `robots.ts` and an Open Graph image once the domain is known

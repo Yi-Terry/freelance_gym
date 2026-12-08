@@ -1,29 +1,30 @@
 import Link from "next/link";
+import { CLASSES, TRAINER } from "@/lib/data";
 import styles from "./Hero.module.css";
 
 const STATS = [
-  { label: "Locations", value: "3" },
-  { label: "Weekly classes", value: "80+" },
-  { label: "Members", value: "2,400" },
+  { label: "Years coaching", value: `${TRAINER.yearsCoaching}+` },
+  { label: "Weekly classes", value: String(CLASSES.length) },
+  { label: "Clients coached", value: "2,400" },
 ];
 
 export function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={`container ${styles.inner}`}>
-        <span className="eyebrow">Strength · Conditioning · Community</span>
+        <span className="eyebrow">Personal training with {TRAINER.name}</span>
         <h1 id="hero-title" className={styles.title}>
           Built <span>stronger</span>
           <br />
           every day.
         </h1>
         <p className={styles.text}>
-          Coached classes, open gym, and a community that shows up. No contracts you&apos;ll regret — just results
-          you&apos;ll keep.
+          One-on-one coaching and small-group classes built around you. Real programming, real accountability,
+          and results you&apos;ll keep.
         </p>
         <div className={styles.actions}>
-          <Link href="/#plans" className="btn btn--primary">See membership plans</Link>
-          <Link href="/schedule" className="btn btn--outline">View class schedule</Link>
+          <Link href="/schedule" className="btn btn--primary">Train with me</Link>
+          <Link href="/about" className="btn btn--outline">About {TRAINER.firstName}</Link>
         </div>
         <dl className={styles.stats}>
           {STATS.map((s) => (

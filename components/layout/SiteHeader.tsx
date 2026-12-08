@@ -52,7 +52,7 @@ export function SiteHeader() {
 
         <div className={styles.actions}>
           <CartButton />
-          <Link href="/#plans" className={cx("btn btn--primary btn--sm", styles.join)}>
+          <Link href="/login?tab=signup" className={cx("btn btn--primary btn--sm", styles.join)}>
             Join now
           </Link>
           <button
