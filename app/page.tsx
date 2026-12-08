@@ -1,3 +1,4 @@
+import { Contact } from "@/components/home/Contact";
 import { CtaBand } from "@/components/home/CtaBand";
 import { Hero } from "@/components/home/Hero";
 import { MeetTrainer } from "@/components/home/MeetTrainer";
@@ -9,6 +10,7 @@ export default function HomePage() {
       <Hero />
       <MeetTrainer />
       <Merch />
+      <Contact />
       <CtaBand />
     </>
   );

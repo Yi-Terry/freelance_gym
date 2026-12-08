@@ -15,6 +15,7 @@ const COLUMNS = [
   {
     title: "Members",
     links: [
+      { href: "/#contact", label: "Contact" },
       { href: "/login", label: "Account" },
     ],
   },

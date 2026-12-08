@@ -15,7 +15,7 @@ npm run lint
 
 | Route | Contents |
 | --- | --- |
-| `/` | Hero, **meet your trainer**, **merchandise** |
+| `/` | Hero, **meet your trainer**, **merchandise**, **contact** (call, text, email, Instagram) |
 | `/about` | The trainer's full profile: story, specialties, certifications and weekly classes |
 | `/schedule` | Weekly **class schedule** with day tabs and a class-type filter |
 | `/login` | **Account** page with Sign in / Create account tabs. `/login?tab=signup` opens the sign-up tab |
@@ -61,7 +61,7 @@ lib/
 - [ ] **Branding:** the "FORGE" name, logo, `--color-accent`, fonts and `app/icon.svg`
 - [ ] **Images:** replace the trainer portrait and merch emoji with real photos through `next/image`
 - [ ] **Content:** trainer bio, certifications and stats, products and social links in `lib/data.ts`
-- [ ] **Contact info:** where you train, hours and how to reach you (there's no contact section yet)
+- [ ] **Contact:** replace the placeholder email `john@example.com` in `lib/data.ts`, and add where John trains and his hours if wanted
 - [ ] **Auth:** connect `app/login/actions.ts` to a provider (Auth.js, Clerk, Supabase…) and add a password reset flow
 - [ ] **1:1 sessions:** make "Book a session" open a real booking or contact flow
 - [ ] **Merch:** replace the localStorage cart with Shopify or Stripe and build a real cart and checkout

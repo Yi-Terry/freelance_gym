@@ -22,6 +22,19 @@ export const SITE = {
   ],
 } as const;
 
+/* -------------------------------------------------------------- Contact */
+
+export const CONTACT = {
+  phone: "516-582-5558",
+  /** Placeholder — example.com is reserved, so test emails can't reach a real inbox. */
+  email: "john@example.com",
+  responseTime: "I usually reply within 24 hours.",
+} as const;
+
+/** "516-582-5558" → "tel:+15165825558" (US numbers). */
+export const telHref = (phone: string) => `tel:+1${phone.replace(/\D/g, "")}`;
+export const smsHref = (phone: string) => `sms:+1${phone.replace(/\D/g, "")}`;
+
 /* -------------------------------------------------------------- Trainer */
 
 export interface Trainer {
@@ -52,7 +65,7 @@ export const TRAINER: Trainer = {
     "Outside the gym you'll find me hiking, cooking way too much food, or nerding out over the latest strength research.",
   ],
   quote: "I don’t sell workouts. I build people who don’t quit.",
-  specialties: ["Barbell strength", "Olympic lifting", "Conditioning", "Mobility", "Beginner coaching"],
+  specialties: ["Barbell strength", "Conditioning", "Mobility", "Beginner coaching"],
   certifications: ["CSCS", "USAW Level 2", "Precision Nutrition L1"],
   yearsCoaching: 15,
 };

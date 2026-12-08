@@ -21,8 +21,8 @@ export default function AboutPage() {
             <div><dt>Experience</dt><dd>{TRAINER.yearsCoaching}+ years coaching</dd></div>
             <div><dt>Certifications</dt><dd>{TRAINER.certifications.join(" · ")}</dd></div>
           </dl>
-          {/* TODO: link to a real booking / contact flow for 1:1 sessions */}
-          <Link href="/login?tab=signup" className="btn btn--primary btn--block">Book a session</Link>
+          {/* TODO: swap for a real booking flow (e.g. Calendly) when available */}
+          <Link href="/#contact" className="btn btn--primary btn--block">Book a session</Link>
         </aside>
 
         <div>
